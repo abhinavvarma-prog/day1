@@ -17,8 +17,8 @@ def format_size(size_bytes):
     return f"{size_bytes:.2f} PB"
 
 
-def scan_folder(folder_path):
-    """Scan all files in a folder and return summary data."""
+def scan_folder(folder_path, recursive=True):
+    """Scan files in a folder and return summary statistics."""
     if not os.path.isdir(folder_path):
         print(f"Error: '{folder_path}' is not a valid directory.", file=sys.stderr)
         sys.exit(1)
@@ -61,7 +61,7 @@ def scan_folder(folder_path):
     }
 
 
-def build_report(folder_path, data):
+def build_report(folder_path, data, recursive=True):
     """Build a formatted text report from scan data."""
     lines = []
     lines.append("=" * 60)
@@ -69,6 +69,7 @@ def build_report(folder_path, data):
     lines.append("=" * 60)
     lines.append(f"Folder:    {os.path.abspath(folder_path)}")
     lines.append(f"Scanned:   {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    lines.append(f"Recursive: {'Yes' if recursive else 'No'}")
     lines.append("")
     lines.append(f"Total files:   {data['total_files']}")
     lines.append(f"Total size:    {format_size(data['total_size'])}")
@@ -106,10 +107,15 @@ def main():
         default="scan_report.txt",
         help="Output report file (default: scan_report.txt)",
     )
+    parser.add_argument(
+        "--no-recursive",
+        action="store_true",
+        help="Only scan the top-level folder (do not recurse into subfolders)",
+    )
     args = parser.parse_args()
 
-    data = scan_folder(args.folder)
-    report = build_report(args.folder, data)
+    data = scan_folder(args.folder, recursive=not args.no_recursive)
+    report = build_report(args.folder, data, recursive=not args.no_recursive)
 
     print(report)
 
