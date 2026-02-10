@@ -1,0 +1,22 @@
+============================================================
+FOLDER SCAN REPORT
+============================================================
+Folder:    /Users/abhinav.varma/Desktop/day1/test_folder
+Scanned:   2026-02-10 10:19:52
+
+Total files:   5
+Total size:    384.00 B
+
+Largest file:  /Users/abhinav.varma/Desktop/day1/test_folder/notes.txt
+Largest size:  238.00 B
+
+------------------------------------------------------------
+FILE TYPES BREAKDOWN
+------------------------------------------------------------
+Extension               Count      Total Size
+──────────────────── ──────── ───────────────
+.txt                        2        277.00 B
+.csv                        1         62.00 B
+.css                        1         31.00 B
+.py                         1         14.00 B
+============================================================
